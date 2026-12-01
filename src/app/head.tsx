@@ -26,16 +26,16 @@ export default function Head() {
           type: 1, 
           components: [
             {
-              type: 2, 
-              style: 5, 
-              label: "Website",
-              url: "https://discapp.org"
+              type: 2,
+              style: 5,
+              label: "Discord Server",
+              url: "https://discord.gg/zRrTVfuAMN"
             },
             {
               type: 2,
               style: 5,
-              label: "Discord Server",
-              url: "https://discord.gg"
+              label: "Docs",
+              url: "https://docs.discapp.org"
             }
           ]
         }
