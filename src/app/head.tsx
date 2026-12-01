@@ -47,7 +47,7 @@ export default function Head() {
     <>
       <script
         id="discord:component-embed"
-        type="application/vnd.discord.component-embed+json"
+        type="application/json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(discordComponentEmbed),
         }}

@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { Spectral } from "next/font/google";
 import Link from "next/link";
 import TopbarMenu from "./components/TopbarMenu";
+import Head from "./head";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <body className={`${plusJakartaSans.variable} ${spectral.variable}`}>
+        <Head />
         <div className="app-shell">
           <nav className="topbar" aria-label="Main navigation">
             <Link className="brand" href="/">DISCAPP</Link>
