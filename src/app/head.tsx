@@ -35,7 +35,7 @@ export default function Head() {
             {
               type: 2,
               style: 5,
-              label: "Docs",
+              label: "Documentation",
               url: "https://docs.discapp.org"
             }
           ]
