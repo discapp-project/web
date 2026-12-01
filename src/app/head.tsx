@@ -5,22 +5,23 @@ export default function Head() {
       accent_color: 11335333, 
       components: [
         {
-          type: 9, 
-          components: [
-            {
-              type: 10, 
-              content: "**Discapp | All In One Toolkit**\nGet access to every tool on Discord as well as libraries to help make your life much easier!"
-            }
-          ],
-          accessory: {
-            type: 11, 
-            media: {
-              url: "https://discapp.org"
-            }
-          }
+          type: 10,
+          content: "# Discapp | All In One Toolkit\nGet access to every tool on Discord as well as libraries to help make your life much easier!"
         },
         {
-          type: 14 
+          type: 12,
+          items: [
+            {
+              media: {
+                url: "https://discapp.org/discapp-banner.png"
+              }
+            }
+          ]
+        },
+        {
+          type: 14,
+          divider: true,
+          spacing: 1
         },
         {
           type: 1, 
