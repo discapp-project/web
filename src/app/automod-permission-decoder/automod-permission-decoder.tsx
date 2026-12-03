@@ -257,7 +257,7 @@ export default function AuditLogPermissionDecoder() {
             
             <select
               value={filterMode}
-              onChange={(e) => setFilterMode(e.target.value as any)}
+              onChange={(e) => setFilterMode(e.target.value as typeof filterMode)}
               style={{
                 padding: "8px 12px",
                 backgroundColor: "#141518",

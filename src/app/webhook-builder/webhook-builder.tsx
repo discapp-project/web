@@ -111,6 +111,114 @@ type ImportedBuilderState = {
   embeds: Embed[];
 };
 
+type ActionToolbarProps = {
+  onMoveUp?: () => void;
+  onMoveDown?: () => void;
+  onDelete: () => void;
+  canMoveUp?: boolean;
+  canMoveDown?: boolean;
+  label?: string;
+};
+
+function ActionToolbar({
+  onMoveUp,
+  onMoveDown,
+  onDelete,
+  canMoveUp = true,
+  canMoveDown = true,
+  label,
+}: ActionToolbarProps) {
+  return (
+    <div
+      className="action-toolbar"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "2px",
+        backgroundColor: "rgba(17, 18, 20, 0.95)",
+        backdropFilter: "blur(4px)",
+        border: "1px solid #35373c",
+        borderRadius: "6px",
+        padding: "2px 4px",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
+      }}
+    >
+      {label && (
+        <span style={{ fontSize: "10px", color: "#949ba4", fontWeight: 700, paddingRight: "4px", paddingLeft: "2px" }}>
+          {label}
+        </span>
+      )}
+      {(onMoveUp || onMoveDown) && (
+        <>
+          <GripVertical size={12} color="#4e5058" style={{ cursor: "grab", marginRight: "2px" }} />
+          <button
+            type="button"
+            disabled={!canMoveUp}
+            onClick={(event) => {
+              event.stopPropagation();
+              onMoveUp?.();
+            }}
+            style={{
+              background: "none",
+              border: "none",
+              color: canMoveUp ? "#dbdee1" : "#4e5058",
+              cursor: canMoveUp ? "pointer" : "not-allowed",
+              padding: "2px",
+              borderRadius: "3px",
+              display: "flex",
+            }}
+            title="Move Up"
+          >
+            <ChevronUp size={13} />
+          </button>
+          <button
+            type="button"
+            disabled={!canMoveDown}
+            onClick={(event) => {
+              event.stopPropagation();
+              onMoveDown?.();
+            }}
+            style={{
+              background: "none",
+              border: "none",
+              color: canMoveDown ? "#dbdee1" : "#4e5058",
+              cursor: canMoveDown ? "pointer" : "not-allowed",
+              padding: "2px",
+              borderRadius: "3px",
+              display: "flex",
+            }}
+            title="Move Down"
+          >
+            <ChevronDown size={13} />
+          </button>
+          <div style={{ width: "1px", height: "12px", backgroundColor: "#35373c", margin: "0 3px" }} />
+        </>
+      )}
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+          onDelete();
+        }}
+        style={{
+          background: "none",
+          border: "none",
+          color: "#949ba4",
+          cursor: "pointer",
+          padding: "2px",
+          borderRadius: "3px",
+          display: "flex",
+        }}
+        onMouseEnter={(event) => (event.currentTarget.style.color = "#f23f43")}
+        onMouseLeave={(event) => (event.currentTarget.style.color = "#949ba4")}
+        title="Remove"
+      >
+        <X size={13} strokeWidth={2.5} />
+      </button>
+    </div>
+  );
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -697,110 +805,6 @@ export default function DiscordStudioWorkspace() {
         break;
     }
   };
-
-  const ActionToolbar = ({
-    onMoveUp,
-    onMoveDown,
-    onDelete,
-    canMoveUp = true,
-    canMoveDown = true,
-    label,
-  }: {
-    onMoveUp?: () => void;
-    onMoveDown?: () => void;
-    onDelete: () => void;
-    canMoveUp?: boolean;
-    canMoveDown?: boolean;
-    label?: string;
-  }) => (
-    <div
-      className="action-toolbar"
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: "2px",
-        backgroundColor: "rgba(17, 18, 20, 0.95)",
-        backdropFilter: "blur(4px)",
-        border: "1px solid #35373c",
-        borderRadius: "6px",
-        padding: "2px 4px",
-        boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
-      }}
-    >
-      {label && (
-        <span style={{ fontSize: "10px", color: "#949ba4", fontWeight: 700, paddingRight: "4px", paddingLeft: "2px" }}>
-          {label}
-        </span>
-      )}
-      {(onMoveUp || onMoveDown) && (
-        <>
-          <GripVertical size={12} color="#4e5058" style={{ cursor: "grab", marginRight: "2px" }} />
-          <button
-            type="button"
-            disabled={!canMoveUp}
-            onClick={(e) => {
-              e.stopPropagation();
-              onMoveUp?.();
-            }}
-            style={{
-              background: "none",
-              border: "none",
-              color: canMoveUp ? "#dbdee1" : "#4e5058",
-              cursor: canMoveUp ? "pointer" : "not-allowed",
-              padding: "2px",
-              borderRadius: "3px",
-              display: "flex",
-            }}
-            title="Move Up"
-          >
-            <ChevronUp size={13} />
-          </button>
-          <button
-            type="button"
-            disabled={!canMoveDown}
-            onClick={(e) => {
-              e.stopPropagation();
-              onMoveDown?.();
-            }}
-            style={{
-              background: "none",
-              border: "none",
-              color: canMoveDown ? "#dbdee1" : "#4e5058",
-              cursor: canMoveDown ? "pointer" : "not-allowed",
-              padding: "2px",
-              borderRadius: "3px",
-              display: "flex",
-            }}
-            title="Move Down"
-          >
-            <ChevronDown size={13} />
-          </button>
-          <div style={{ width: "1px", height: "12px", backgroundColor: "#35373c", margin: "0 3px" }} />
-        </>
-      )}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onDelete();
-        }}
-        style={{
-          background: "none",
-          border: "none",
-          color: "#949ba4",
-          cursor: "pointer",
-          padding: "2px",
-          borderRadius: "3px",
-          display: "flex",
-        }}
-        onMouseEnter={(e) => (e.currentTarget.style.color = "#f23f43")}
-        onMouseLeave={(e) => (e.currentTarget.style.color = "#949ba4")}
-        title="Remove"
-      >
-        <X size={13} strokeWidth={2.5} />
-      </button>
-    </div>
-  );
 
   const layoutItems = [
     { id: "container", label: "Container", icon: FolderPlus },

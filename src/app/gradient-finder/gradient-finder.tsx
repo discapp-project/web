@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { 
   Copy, Check, Palette, Sparkles, Search, MessageSquare, ShieldCheck, ChevronLeft, ChevronRight 
 } from 'lucide-react';
@@ -107,10 +107,6 @@ export default function GradientFinder() {
 
   const cssGradientString = `linear-gradient(90deg, ${customStart}, ${customEnd})`;
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchHex, activeCategory]);
-
   const filteredGradients = useMemo(() => {
     let list = PRESET_GRADIENTS;
 
@@ -161,7 +157,7 @@ export default function GradientFinder() {
             Discord Role Gradient Finder
           </h1>
           <p style={{ color: '#80848e', fontSize: '13px', margin: 0, lineHeight: '1.4' }}>
-            Discover and preview lots of fun gradients for your roles and if we don't have the color you want, you can always customize it manually!
+            Discover and preview lots of fun gradients for your roles. Customize the colors if you do not find the right match.
           </p>
         </header>
 
@@ -177,7 +173,10 @@ export default function GradientFinder() {
                 <input
                   type="text"
                   value={searchHex}
-                  onChange={(e) => setSearchHex(e.target.value)}
+                  onChange={(e) => {
+                    setSearchHex(e.target.value);
+                    setCurrentPage(1);
+                  }}
                   placeholder="e.g. #FF4D4D or 008DFF"
                   style={{
                     width: '100%',
@@ -202,7 +201,10 @@ export default function GradientFinder() {
                 {categories.map((cat) => (
                   <button
                     key={cat}
-                    onClick={() => setActiveCategory(cat)}
+                    onClick={() => {
+                      setActiveCategory(cat);
+                      setCurrentPage(1);
+                    }}
                     style={{
                       backgroundColor: activeCategory === cat ? '#9bf0be' : '#111214',
                       color: activeCategory === cat ? '#111214' : '#dbdee1',

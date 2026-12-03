@@ -308,7 +308,7 @@ export default function AutoModTester() {
                   </label>
                   <select
                     value={newRuleType}
-                    onChange={(e) => setNewRuleType(e.target.value as any)}
+                    onChange={(e) => setNewRuleType(e.target.value as AutoModRule["triggerType"])}
                     style={{
                       width: "100%",
                       padding: "10px 12px",
@@ -333,7 +333,7 @@ export default function AutoModTester() {
                   </label>
                   <select
                     value={newRuleAction}
-                    onChange={(e) => setNewRuleAction(e.target.value as any)}
+                    onChange={(e) => setNewRuleAction(e.target.value as AutoModRule["action"])}
                     style={{
                       width: "100%",
                       padding: "10px 12px",

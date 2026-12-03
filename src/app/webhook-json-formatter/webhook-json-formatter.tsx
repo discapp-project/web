@@ -20,8 +20,8 @@ export default function WebhookJsonFormatter() {
       setFormattedOutput(JSON.stringify(parsed, null, 2));
       setErrorStatus(null);
       return;
-    } catch (err: any) {
-      let fixed = raw
+    } catch (error: unknown) {
+      const fixed = raw
         .replace(/'([^']*)'/g, '"$1"')
         .replace(/([{,]\s*)([a-zA-Z0-9_$-]+)(\s*:\s*)/g, '$1"$2"$3')
         .replace(/,\s*([}\]])/g, "$1")
@@ -36,9 +36,9 @@ export default function WebhookJsonFormatter() {
         const parsedFixed = JSON.parse(fixed);
         setFormattedOutput(JSON.stringify(parsedFixed, null, 2));
         setErrorStatus("Successfully repaired syntax (quotes, trailing commas, and unquoted keys fixed).");
-      } catch (secondErr: any) {
+      } catch {
         setFormattedOutput("");
-        setErrorStatus(`JSON Parse Error: ${err.message}`);
+        setErrorStatus(`JSON Parse Error: ${error instanceof Error ? error.message : "Unable to parse JSON."}`);
       }
     }
   };

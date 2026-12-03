@@ -82,7 +82,7 @@ export default function ZeroWidthSpaceInjector() {
             Zero-Width Space Generator
           </h1>
           <p style={{ color: "#80848e", fontSize: "14px", lineHeight: "1.5" }}>
-            Inject invisible characters (`\u200B`) to bypass text filters, format clean channel headers, or split messages. Use "Show ZWS" to see where they are placed!
+            Inject invisible characters (`\u200B`) to bypass text filters, format clean channel headers, or split messages. Use &quot;Show ZWS&quot; to see where they are placed!
           </p>
         </div>
 
@@ -149,7 +149,7 @@ export default function ZeroWidthSpaceInjector() {
                     <button
                       key={mode.id}
                       type="button"
-                      onClick={() => setSpacingMode(mode.id as any)}
+                      onClick={() => setSpacingMode(mode.id as typeof spacingMode)}
                       style={{
                         padding: "12px 16px",
                         backgroundColor: isSelected ? "#1e1f22" : "#0b0c0e",

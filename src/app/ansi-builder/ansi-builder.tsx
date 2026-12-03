@@ -170,7 +170,7 @@ export default function AnsiColorBuilder() {
                     <input
                       type="checkbox"
                       checked={st.state}
-                      onChange={() => toggleStyle(st.id as any)}
+                      onChange={() => toggleStyle(st.id as keyof typeof styles)}
                       style={{ accentColor: "#acf6c8", width: "14px", height: "14px" }}
                     />
                     {st.label}

@@ -50,6 +50,7 @@ const reservedVanitySlugs = new Set([
   "video-compressor",
   "webhook-builder",
   "webhook-json-formatter",
+  "link-preview",
   
   // Special Reserved
   "discapp",

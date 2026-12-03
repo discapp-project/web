@@ -244,7 +244,7 @@ while True:
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id as typeof activeTab)}
                 style={{
                   padding: "10px 18px",
                   backgroundColor: isActive ? "#1e1f22" : "#141518",
@@ -403,7 +403,7 @@ while True:
                         <button
                           key={mode.id}
                           type="button"
-                          onClick={() => setTimestampMode(mode.id as any)}
+                          onClick={() => setTimestampMode(mode.id as typeof timestampMode)}
                           style={{
                             flex: 1,
                             padding: "10px",
@@ -526,7 +526,7 @@ while True:
                         <button
                           key={lib.id}
                           type="button"
-                          onClick={() => setLibChoice(lib.id as any)}
+                          onClick={() => setLibChoice(lib.id as typeof libChoice)}
                           style={{
                             padding: "6px 12px",
                             backgroundColor: isActive ? "#1e1f22" : "#0b0c0e",

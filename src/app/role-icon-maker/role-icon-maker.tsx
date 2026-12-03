@@ -244,6 +244,8 @@ const ALL_ICONS = [
 
 const ITEMS_PER_PAGE = 30;
 const BUILDER_STORAGE_KEY = "discapp-role-icon-maker-settings-v1";
+const DEFAULT_SELECTED_ICON = "crown";
+const DEFAULT_SELECTED_SHAPE = "circle";
 
 const SHAPES = [
   { id: "circle", label: "Circle", rx: "50%" },
@@ -268,11 +270,11 @@ const SHAPES = [
 export default function RoleIconBuilder() {
   const [activeTab, setActiveTab] = useState<"icon" | "shape" | "style" | "effects">("icon");
   const [search, setSearch] = useState("");
-  const [selectedIcon, setSelectedIcon] = useState("crown");
+  const [selectedIcon, setSelectedIcon] = useState(DEFAULT_SELECTED_ICON);
   const [customText, setCustomText] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   
-  const [selectedShape, setSelectedShape] = useState("circle");
+  const [selectedShape, setSelectedShape] = useState(DEFAULT_SELECTED_SHAPE);
   const [shapeScale, setShapeScale] = useState(100);
   const [shapeRotation, setShapeRotation] = useState(0);
   const [shapeCornerRadius, setShapeCornerRadius] = useState(24);
@@ -344,9 +346,10 @@ export default function RoleIconBuilder() {
   });
 
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(BUILDER_STORAGE_KEY);
-      if (stored) {
+    const restoreSettings = () => {
+      try {
+        const stored = window.localStorage.getItem(BUILDER_STORAGE_KEY);
+        if (stored) {
         const saved = JSON.parse(stored) as Record<string, unknown>;
         const getString = (key: string, fallback: string) => typeof saved[key] === "string" ? saved[key] as string : fallback;
         const getNumber = (key: string, fallback: number, min: number, max: number) => {
@@ -359,8 +362,8 @@ export default function RoleIconBuilder() {
           return /^#[\da-f]{6}$/i.test(value) ? value : fallback;
         };
 
-        const storedIcon = getString("selectedIcon", selectedIcon);
-        const storedShape = getString("selectedShape", selectedShape);
+        const storedIcon = getString("selectedIcon", DEFAULT_SELECTED_ICON);
+        const storedShape = getString("selectedShape", DEFAULT_SELECTED_SHAPE);
         if (ALL_ICONS.some((item) => item.id === storedIcon)) setSelectedIcon(storedIcon);
         if (SHAPES.some((shape) => shape.id === storedShape)) setSelectedShape(storedShape);
         setCustomText(getString("customText", "").slice(0, 3));
@@ -411,22 +414,30 @@ export default function RoleIconBuilder() {
         const storedBackgroundImage = saved.backgroundImage;
         setBackgroundImage(typeof storedBackgroundImage === "string" && storedBackgroundImage.startsWith("data:image/") ? storedBackgroundImage : null);
         setSaveStatus("Saved design restored");
+        }
+      } catch {
+        setSaveStatus("Could not restore saved design");
+      } finally {
+        setSettingsLoaded(true);
       }
-    } catch {
-      setSaveStatus("Could not restore saved design");
-    } finally {
-      setSettingsLoaded(true);
-    }
+    };
+
+    const frameId = window.requestAnimationFrame(restoreSettings);
+    return () => window.cancelAnimationFrame(frameId);
   }, []);
 
   useEffect(() => {
     if (!settingsLoaded) return;
+    let status: string;
     try {
       window.localStorage.setItem(BUILDER_STORAGE_KEY, persistedSettings);
-      setSaveStatus("Saved on this device");
+      status = "Saved on this device";
     } catch {
-      setSaveStatus("Local save unavailable. Browser storage may be full.");
+      status = "Local save unavailable. Browser storage may be full.";
     }
+
+    const frameId = window.requestAnimationFrame(() => setSaveStatus(status));
+    return () => window.cancelAnimationFrame(frameId);
   }, [settingsLoaded, persistedSettings]);
 
   const filteredIcons = ALL_ICONS.filter((item) => 

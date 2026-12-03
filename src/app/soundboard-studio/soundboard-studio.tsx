@@ -156,7 +156,8 @@ export default function SoundboardStudio() {
     const numOfChan = buffer.numberOfChannels;
     const length = buffer.length * numOfChan * 2 + 44;
     const out = new DataView(new ArrayBuffer(length));
-    let channels = [], i, sample;
+    const channels: Float32Array[] = [];
+    let i, sample;
     let offset = 0;
     let pos = 0;
 

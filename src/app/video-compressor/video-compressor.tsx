@@ -343,7 +343,7 @@ export default function VideoCompressor() {
     <main className="tool-page video-compressor-page">
       <header className="tool-page-heading">
         <h1>Video Compressor</h1>
-        <p>Reduce video file size to fit under Discord's upload limit.</p>
+        <p>Reduce video file size to fit under Discord&apos;s upload limit.</p>
       </header>
 
       <section className="tool-panel video-compressor-panel" aria-label="Video compression settings">
@@ -487,7 +487,7 @@ export default function VideoCompressor() {
         )}
 
         {error && <p className="compressor-error" role="alert">{error}</p>}
-        {!file && <p className="video-privacy-note">Encoding runs in your browser, not on our servers. The compression speed will vary based on your device's performance.</p>}
+        {!file && <p className="video-privacy-note">Encoding runs in your browser, not on our servers. The compression speed will vary based on your device&apos;s performance.</p>}
       </section>
     </main>
   );
