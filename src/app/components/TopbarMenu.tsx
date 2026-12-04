@@ -1,13 +1,26 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Snowflake, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import AuthControl from "./AuthControl";
 import BugReportButton from "./BugReportButton";
 
+const SNOW_STORAGE_KEY = 'discapp-snow-enabled';
+const eventSnowEnabled = process.env.NEXT_PUBLIC_EVENT_SNOW?.trim().toLowerCase() === 'true';
+
 export default function TopbarMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const [snowEnabled, setSnowEnabled] = useState(() =>
+    typeof window === 'undefined' || window.localStorage.getItem(SNOW_STORAGE_KEY) !== 'false'
+  );
+
+  function toggleSnow() {
+    const nextEnabled = !snowEnabled;
+    setSnowEnabled(nextEnabled);
+    window.localStorage.setItem(SNOW_STORAGE_KEY, String(nextEnabled));
+    window.dispatchEvent(new CustomEvent('discapp-snow-change', { detail: nextEnabled }));
+  }
 
   return (
     <div className={`topbar-menu${isOpen ? " is-open" : ""}`}>
@@ -39,6 +52,17 @@ export default function TopbarMenu() {
           </svg>
           <span className="topbar-github-label">GitHub</span>
         </Link>
+        {eventSnowEnabled && <button
+          className={`topbar-snow-toggle${snowEnabled ? ' is-active' : ''}`}
+          type="button"
+          role="switch"
+          aria-checked={snowEnabled}
+          aria-label={`${snowEnabled ? 'Disable' : 'Enable'} snow effect`}
+          title={`${snowEnabled ? 'Disable' : 'Enable'} snow`}
+          onClick={toggleSnow}
+        >
+          <Snowflake size={16} aria-hidden="true" />
+        </button>}
       </div>
     </div>
   );

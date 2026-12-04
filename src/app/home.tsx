@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { Blocks, Grid2X2, Image, Search, Star, ShieldCheck, UsersRound, Wrench, ChevronRight, Webhook, Library, BadgePlus, UserSearch, Link2, Newspaper, Package, Snowflake, Palette, PencilLine, ArrowDownWideNarrow, FileMusic, Scaling, Calculator, CalendarDays, TypeOutline, Space, KeyRound, BrickWallShield, Regex, Puzzle, Braces, Baseline, BookText, QrCode, FileText, Video, Shapes, Hash, MessageSquare, SplinePointer, AtSign, LayoutTemplate, Eye } from 'lucide-react';
 import { ServerSearch } from './components/icons/ServerSearch';
 
 const FAVORITES_STORAGE_KEY = 'discapp-favorite-tools';
+const SNOW_STORAGE_KEY = 'discapp-snow-enabled';
+const eventSnowEnabled = process.env.NEXT_PUBLIC_EVENT_SNOW?.trim().toLowerCase() === 'true';
 
 const officialPages = [
   {
@@ -340,6 +342,28 @@ export default function Home() {
   const query = searchQuery.trim().toLowerCase();
   const [activeView, setActiveView] = useState('All Tools');
   const [favoriteHrefs, setFavoriteHrefs] = useState<string[]>([]);
+  const [snowEnabled, setSnowEnabled] = useState(() =>
+    typeof window === 'undefined' || window.localStorage.getItem(SNOW_STORAGE_KEY) !== 'false'
+  );
+
+  useEffect(() => {
+    const handleSnowChange = (event: Event) => {
+      const customEvent = event as CustomEvent<boolean>;
+      setSnowEnabled(customEvent.detail);
+    };
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === SNOW_STORAGE_KEY) {
+        setSnowEnabled(event.newValue !== 'false');
+      }
+    };
+
+    window.addEventListener('discapp-snow-change', handleSnowChange);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener('discapp-snow-change', handleSnowChange);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
 
   useEffect(() => {
     const syncFavorites = () => setFavoriteHrefs(readFavoriteHrefs());
@@ -377,6 +401,22 @@ export default function Home() {
 
   return (
     <main className="workspace-page">
+      {eventSnowEnabled && snowEnabled && <div className="home-snow home-snow-force" aria-hidden="true">
+        {Array.from({ length: 48 }, (_, index) => (
+          <span
+            key={index}
+            style={{
+              '--snow-left': `${(index * 37) % 100}%`,
+              '--snow-delay': `${-((index * 0.37) % 14)}s`,
+              '--snow-duration': `${10 + (index * 7) % 9}s`,
+              '--snow-size': `${3 + (index * 3) % 5}px`,
+              '--snow-drift': `${((index * 19) % 81) - 40}px`,
+            } as CSSProperties}
+          />
+        ))}
+        <span className="home-snowman" aria-hidden="true" />
+      </div>}
+
       <aside className="workspace-sidebar" aria-label="Tool navigation">
         <p className="workspace-nav-label">Workspace</p>
         <button className={`workspace-nav-item${activeView === 'All Tools' ? ' is-active' : ''}`} onClick={() => setActiveView('All Tools')} type="button">

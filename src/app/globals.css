@@ -54,6 +54,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .brand { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 750; letter-spacing: .08em; }
 .topbar-actions { display: flex; align-items: center; gap: 16px; }
+.topbar-snow-toggle { order: 99; margin-left: 8px; }
+.topbar-snow-toggle {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 0;
+  color: var(--subtle);
+  background: transparent;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background-color .15s;
+}
+.topbar-snow-toggle:hover { border-color: var(--line-strong); color: var(--text); background: rgba(255,255,255,.05); }
+.topbar-snow-toggle.is-active { border-color: var(--accent-line); color: var(--accent); background: var(--accent-wash); }
 .topbar-menu { display: contents; }
 .topbar-menu-toggle { display: none; }
 .topbar-github-label { display: none; }
@@ -227,6 +244,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .directory-results-count { margin: 18px 0 8px; }
 .workspace-page {
   --workspace-accent: var(--accent);
+  position: relative;
+  isolation: isolate;
   flex: 1 0 auto;
   min-height: calc(100vh - 64px);
   display: grid;
@@ -234,6 +253,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   width: 100%;
   margin: 0;
   background: var(--bg);
+}
+.home-snow {
+  position: fixed;
+  z-index: 100;
+  inset: 64px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-snow span:not(.home-snowman) {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 0 8px rgba(255, 255, 255, .65);
+  opacity: 1;
+  animation: home-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+.home-snowman {
+  position: fixed;
+  right: 12px;
+  bottom: 0;
+  z-index: 101;
+  width: 120px;
+  aspect-ratio: 400 / 400;
+  background: url('/snowman.png') center / contain no-repeat;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .42));
+  pointer-events: none;
+}
+@keyframes home-snow-fall {
+  0% { transform: translate3d(0, -12px, 0); }
+  50% { transform: translate3d(var(--snow-drift), 50vh, 0); }
+  100% { transform: translate3d(0, calc(100vh - 64px), 0); }
 }
 .workspace-sidebar {
   position: sticky;
@@ -1098,6 +1152,8 @@ a.preview-embed-title:hover { text-decoration: underline; }
   .workspace-search { width: 100%; min-height: 38px; gap: 7px; padding: 0 8px; }
   .workspace-search input { font-size: 10px; }
   .workspace-tool-grid { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .home-snow { inset: 52px 0 0; }
+  .home-snowman { right: 8px; bottom: 0; width: 82px; }
   .workspace-tool-card { min-height: 62px; gap: 8px; padding: 8px 10px; }
   .workspace-tool-main { gap: 10px; }
   .workspace-tool-icon { width: 36px; height: 36px; }
@@ -1112,6 +1168,7 @@ a.preview-embed-title:hover { text-decoration: underline; }
   .topbar-actions > .topbar-link:hover, .topbar-actions > .bug-report-trigger:hover { background: rgba(255,255,255,.05); }
   .topbar-actions > .topbar-community { border: 1px solid var(--accent-line); color: var(--accent); background: var(--accent-wash); font-weight: 650; }
   .topbar-actions > .topbar-community:hover { background: rgba(172,246,200,.14); }
+  .topbar-actions > .topbar-snow-toggle { order: 99; width: 40px; height: 40px; margin: 6px 0 0 auto; }
   .topbar-actions > .bug-report-trigger { color: var(--muted); text-align: left; }
   .topbar-actions > .auth-control { max-width: none; justify-content: flex-start; padding: 5px 8px; }
   .topbar-actions > .auth-control .auth-control-message { text-align: left; }

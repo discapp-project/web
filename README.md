@@ -17,6 +17,7 @@ Copy `.env.example` to `.env.local` and provide credentials for the services you
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase Auth and database | Public Supabase project URL. |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase Auth and database | Public publishable key; access is controlled by Row Level Security. |
 | `SUPABASE_SECRET_KEY` | Account deletion API | Server-only Supabase secret key used to remove account data and the Auth user.
+| `NEXT_PUBLIC_EVENT_SNOW` | Toggle snow effects (true / false)| This toggle controls the site wide snow effect. Individual user toggle is fully hidden and overided when it's false.
 
 Keep secrets out of source control and `NEXT_PUBLIC_` variables. The Supabase URL and publishable key are public by design; do not expose service-role or secret keys. `.env.local` is ignored by Git. In Vercel, keep `SUPABASE_SECRET_KEY` server-only, mark it Sensitive when available, and scope it to Production; do not expose it to untrusted Preview deployments or fork builds.
 
