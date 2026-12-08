@@ -11,6 +11,13 @@ const eventSnowEnabled = process.env.NEXT_PUBLIC_EVENT_SNOW?.trim().toLowerCase(
 
 const officialPages = [
   {
+    title: 'About Us',
+    description: 'Learn about Discapp, our tools, and our goals.',
+    href: '/about',
+    icon: UsersRound,
+    iconClass: 'docs-icon'
+  },
+  {
     title: 'Discapp News',
     description: 'Latest updates, feature releases, and announcements.',
     href: '/news',
@@ -418,7 +425,6 @@ export default function Home() {
       </div>}
 
       <aside className="workspace-sidebar" aria-label="Tool navigation">
-        <p className="workspace-nav-label">Workspace</p>
         <button className={`workspace-nav-item${activeView === 'All Tools' ? ' is-active' : ''}`} onClick={() => setActiveView('All Tools')} type="button">
           <Grid2X2 size={17} aria-hidden="true" />
           <span>All Tools</span>

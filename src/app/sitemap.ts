@@ -7,6 +7,7 @@ const paths = [
   "/asset-compressor",
   "/asset-resizer",
   "/asset-stealer",
+  "/about",
   "/automod-library",
   "/automod-permission-decoder",
   "/automod-tester",
@@ -46,6 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...paths, ...articlePaths].map((path) => ({
     url: `https://discapp.org${path}`,
     changeFrequency: path.startsWith("/news") ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : path === "/privacy" || path === "/terms-of-use" ? 0.3 : path.startsWith("/news/") ? 0.7 : 0.8,
+    priority: path === "/" ? 1 : path === "/privacy" || path === "/terms-of-use" ? 0.3 : path === "/about" ? 0.8  : path.startsWith("/news/") ? 0.7 : 0.8,
   }));
 }

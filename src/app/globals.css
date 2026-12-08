@@ -159,6 +159,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .account-delete-submit { border: 1px solid #e9808e; color: #1b1012; background: #f0a2ad; }
 .account-delete-submit:disabled { border-color: var(--line); color: var(--subtle); background: #25262b; cursor: not-allowed; }
 .page-wrap { width: min(820px, calc(100% - 40px)); margin: 54px auto 72px; }
+.about-page { width: min(900px, calc(100% - 48px)); margin: 0 auto; padding: 70px 0 56px; }
+.about-hero { border-bottom: 1px solid var(--line); padding: 30px 0 42px; }
+.about-hero h1 { max-width: 700px; margin: 0; color: #fff; font-family: var(--font-spectral), serif; font-size: 52px; line-height: 1.08; }
+.about-lede { max-width: 720px; margin: 18px 0 0; color: #c3c6cd; font-size: 18px; line-height: 1.7; }
+.about-content { max-width: 780px; }
+.about-section { display: grid; grid-template-columns: minmax(210px, .75fr) minmax(0, 1.25fr); gap: 36px; border-bottom: 1px solid var(--line); padding: 42px 0; }
+.about-section-heading h2 { max-width: 320px; margin: 0; font-size: 23px; line-height: 1.3; font-weight: 650; }
+.about-copy { display: flex; flex-direction: column; gap: 14px; }
+.about-copy p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.about-copy strong { color: var(--text); font-weight: 650; }
+.about-copy a { color: var(--accent); text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+.about-copy a:hover { color: #d3ffe0; text-decoration-color: currentColor; }
+.about-disclaimer { margin: 0; border-top: 1px solid var(--line); padding-top: 20px; color: var(--subtle); font-size: 11px; line-height: 1.6; }
 .directory-page { width: min(1280px, calc(100% - 68px)); margin: 28px auto 75px; }
 .directory-stage { position: relative; isolation: isolate; }
 .directory-stage::before {
@@ -1177,6 +1190,18 @@ a.preview-embed-title:hover { text-decoration: underline; }
   .topbar-github-label { display: inline; }
 }
 
+@media (max-width: 760px) {
+  .about-section { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .about-section-heading h2 { max-width: 560px; }
+}
+@media (max-width: 600px) {
+  .about-page { width: calc(100% - 34px); padding: 38px 0 36px; }
+  .about-hero { padding: 16px 0 38px; }
+  .about-hero h1 { font-size: 38px; }
+  .about-lede { max-width: 520px; font-size: 15px; line-height: 1.6; }
+  .about-section, .about-resources { padding: 30px 0; }
+  .about-section-heading h2 { font-size: 21px; }
+}
 @media (max-width: 760px) {
   .invite-qr-page { width: calc(100% - 34px); }
   .invite-qr-layout { grid-template-columns: minmax(0, 1fr); }
