@@ -7,26 +7,54 @@ const mentionTypes = [
   { value: 'user', label: 'User' },
   { value: 'role', label: 'Role' },
   { value: 'channel', label: 'Channel' },
-  { value: 'emoji', label: 'Custom emoji' },
+  { value: 'navigation', label: 'Server navigation' },
   { value: 'command', label: 'Slash command' },
+  { value: 'game-profile', label: 'Game profile' },
+  { value: 'emoji', label: 'Custom emoji' },
   { value: 'everyone', label: '@everyone' },
   { value: 'here', label: '@here' },
 ] as const;
 
+const navigationTypes = [
+  { value: 'customize', label: 'Customize' },
+  { value: 'browse', label: 'Browse' },
+  { value: 'guide', label: 'Guide' },
+  { value: 'linked-roles', label: 'Linked Roles' },
+  { value: 'linked-roles-role', label: 'Linked Roles (specific role)' },
+  { value: 'home', label: 'Home' },
+] as const;
+
 type MentionType = typeof mentionTypes[number]['value'];
+
+const isValidSnowflake = (value: string) => /^\d{17,20}$/.test(value.trim());
+
+const isValidEmojiName = (value: string) => /^[\w]{2,32}$/u.test(value.trim());
+
+const isValidCommandPath = (value: string) => {
+  const segments = value.trim().split(/\s+/);
+  return segments.length >= 1
+    && segments.length <= 3
+    && segments.every((segment) => /^[a-z0-9_-]{1,32}$/i.test(segment));
+};
 
 export default function MentionGenerator() {
   const [mentionType, setMentionType] = useState<MentionType>('user');
   const [id, setId] = useState('');
   const [name, setName] = useState('');
+  const [navigationType, setNavigationType] = useState<(typeof navigationTypes)[number]['value']>('customize');
   const [isAnimated, setIsAnimated] = useState(false);
   const [isNicknameStyle, setIsNicknameStyle] = useState(false);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  const needsId = ['user', 'role', 'channel', 'emoji', 'command'].includes(mentionType);
-  const isIdValid = /^\d{1,20}$/.test(id.trim());
+  const needsId = ['user', 'role', 'channel', 'emoji', 'command', 'game-profile'].includes(mentionType)
+    || (mentionType === 'navigation' && navigationType === 'linked-roles-role');
+  const isIdValid = !needsId || isValidSnowflake(id);
   const needsName = mentionType === 'emoji' || mentionType === 'command';
-  const isNameValid = !needsName || /^[\w-]+(?:[ /][\w-]+)*$/.test(name.trim());
+  const isNameValid = mentionType === 'emoji'
+    ? isValidEmojiName(name)
+    : mentionType === 'command'
+      ? isValidCommandPath(name)
+      : true;
   const canGenerate = (!needsId || isIdValid) && isNameValid;
 
   const generatedMention = !canGenerate
@@ -40,10 +68,16 @@ export default function MentionGenerator() {
           : mentionType === 'emoji'
             ? `<${isAnimated ? 'a' : ''}:${name.trim()}:${id.trim()}>`
             : mentionType === 'command'
-              ? `</${name.trim()}:${id.trim()}>`
-              : mentionType === 'everyone'
-                ? '@everyone'
-                : '@here';
+              ? `</${name.trim().split(/\s+/).join(' ')}:${id.trim()}>`
+              : mentionType === 'navigation'
+                ? navigationType === 'linked-roles-role'
+                  ? `<id:linked-roles:${id.trim()}>`
+                  : `<id:${navigationType}>`
+                : mentionType === 'game-profile'
+                  ? `<@$${id.trim()}>`
+                  : mentionType === 'everyone'
+                    ? '@everyone'
+                    : '@here';
 
   const copyMention = async () => {
     try {
@@ -65,7 +99,7 @@ export default function MentionGenerator() {
     <main className="tool-page">
       <header className="tool-page-heading">
         <h1>Mention Generator</h1>
-        <p>Build mention syntax for Discord users, roles, channels, emojis, and commands.</p>
+        <p>Build mention syntax for Discord users, roles, channels, navigation, commands, game profiles, and emojis.</p>
       </header>
 
       <section className="tool-panel mention-panel" aria-label="Mention settings">
@@ -77,13 +111,32 @@ export default function MentionGenerator() {
             </select>
           </div>
 
+          {mentionType === 'navigation' && (
+            <div className="tool-field">
+              <label htmlFor="navigation-type">Navigation target</label>
+              <select
+                className="tool-select"
+                id="navigation-type"
+                value={navigationType}
+                onChange={(event) => {
+                  setNavigationType(event.target.value as (typeof navigationTypes)[number]['value']);
+                  setId('');
+                  setCopyStatus('idle');
+                }}
+              >
+                {navigationTypes.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </div>
+          )}
+
           {needsId && (
             <div className="tool-field">
-              <label htmlFor="mention-id">{mentionType === 'emoji' ? 'Emoji ID' : mentionType === 'command' ? 'Command ID' : `${mentionType[0].toUpperCase()}${mentionType.slice(1)} ID`}</label>
+              <label htmlFor="mention-id">{mentionType === 'emoji' ? 'Emoji ID' : mentionType === 'command' ? 'Command ID' : mentionType === 'navigation' ? 'Role ID' : mentionType === 'game-profile' ? 'Game ID' : `${mentionType[0].toUpperCase()}${mentionType.slice(1)} ID`}</label>
               <input
                 className="tool-input"
                 id="mention-id"
                 inputMode="numeric"
+                maxLength={20}
                 value={id}
                 placeholder="123456789012345678"
                 onChange={(event) => {
@@ -92,7 +145,7 @@ export default function MentionGenerator() {
                 }}
                 aria-invalid={Boolean(id) && !isIdValid}
               />
-              {Boolean(id) && !isIdValid && <span className="mention-field-error">Enter an ID containing up to 20 digits.</span>}
+              {Boolean(id) && !isIdValid && <span className="mention-field-error">Enter a valid Discord snowflake ID containing 17 to 20 digits.</span>}
             </div>
           )}
 
@@ -102,6 +155,7 @@ export default function MentionGenerator() {
               <input
                 className="tool-input"
                 id="mention-name"
+                maxLength={mentionType === 'emoji' ? 32 : 98}
                 value={name}
                 placeholder={mentionType === 'emoji' ? 'party_blob' : 'help or admin ban'}
                 onChange={(event) => {
@@ -110,7 +164,13 @@ export default function MentionGenerator() {
                 }}
                 aria-invalid={Boolean(name) && !isNameValid}
               />
-              {Boolean(name) && !isNameValid && <span className="mention-field-error">Use letters, numbers, underscores, hyphens, and command path spaces.</span>}
+              {Boolean(name) && !isNameValid && (
+                <span className="mention-field-error">
+                  {mentionType === 'emoji'
+                    ? 'Emoji names must contain 2 to 32 letters, numbers, or underscores.'
+                    : 'Use 1 to 3 command segments, each 1 to 32 letters, numbers, underscores, or hyphens.'}
+                </span>
+              )}
             </div>
           )}
         </div>

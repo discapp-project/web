@@ -228,7 +228,7 @@ const tools = [
   },
   {
     title: 'Mention Generator',
-    description: 'Generate Discord syntax for users, roles, channels, emojis, and slash commands.',
+    description: 'Generate Discord mention syntax for users, roles, channels, server navigation, custom emojis, slash commands, game profiles, and broadcast mentions.',
     category: 'Text & Formatting',
     href: '/mention-generator',
     icon: AtSign,
