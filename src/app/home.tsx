@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react';
-import { Blocks, Grid2X2, Image, Search, Star, ShieldCheck, UsersRound, Wrench, ChevronRight, Webhook, Library, BadgePlus, UserSearch, Link2, Newspaper, Package, Snowflake, Palette, PencilLine, ArrowDownWideNarrow, FileMusic, Scaling, Calculator, CalendarDays, TypeOutline, Space, KeyRound, BrickWallShield, Regex, Puzzle, Braces, Baseline, BookText, QrCode, FileText, Video, Shapes, Hash, MessageSquare, SplinePointer, AtSign, LayoutTemplate, Eye } from 'lucide-react';
+import { Blocks, Grid2X2, Image, Search, Star, ShieldCheck, UsersRound, Wrench, ChevronRight, Webhook, Library, BadgePlus, UserSearch, Link2, Newspaper, Package, Snowflake, Palette, PencilLine, ArrowDownWideNarrow, FileMusic, Scaling, Calculator, CalendarDays, TypeOutline, Space, KeyRound, BrickWallShield, Regex, Puzzle, Braces, Baseline, BookText, QrCode, FileText, Video, Shapes, Hash, MessageSquare, SplinePointer, AtSign, LayoutTemplate, Eye, FlaskConical } from 'lucide-react';
 import { ServerSearch } from './components/icons/ServerSearch';
 
 const FAVORITES_STORAGE_KEY = 'discapp-favorite-tools';
@@ -15,6 +15,13 @@ const officialPages = [
     description: 'Learn about Discapp, our tools, and our goals.',
     href: '/about',
     icon: UsersRound,
+    iconClass: 'docs-icon'
+  },
+  {
+    title: 'Discapp Experiments',
+    description: 'Explore experimental Discapp projects and tools.',
+    href: 'https://experiments.discapp.org',
+    icon: FlaskConical,
     iconClass: 'docs-icon'
   },
   {

@@ -307,7 +307,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   top: 0;
   height: calc(100vh - 64px);
   overflow-y: auto;
-  border-right: 1px solid var(--line);
+  box-shadow: 1px 0 0 var(--line);
   padding: 21px 12px 18px;
   background: var(--bg);
 }
@@ -1155,7 +1155,7 @@ a.preview-embed-title:hover { text-decoration: underline; }
   .directory-stage::before { inset: 0 0 -28px; border-radius: 7px; background-position: center; }
   .directory-image-credit { position: static; transform: none; margin: 13px 0 0; padding-bottom: 2px; text-align: center; }
   .workspace-page { min-height: calc(100vh - 52px); grid-template-columns: 52px minmax(0, 1fr); }
-  .workspace-sidebar { position: sticky; top: 0; height: calc(100vh - 52px); display: flex; flex-direction: column; gap: 5px; overflow-x: hidden; border-right: 1px solid var(--line); border-bottom: 0; padding: 8px 7px; }
+  .workspace-sidebar { position: sticky; top: 0; height: calc(100vh - 52px); display: flex; flex-direction: column; gap: 5px; overflow-x: hidden; box-shadow: 1px 0 0 var(--line); border-bottom: 0; padding: 8px 7px; }
   .workspace-nav-label { display: none; }
   .workspace-nav-item { width: 36px; min-width: 36px; min-height: 40px; justify-content: center; padding: 0; }
   .workspace-nav-item > span, .workspace-nav-item small { display: none; }

@@ -44,9 +44,18 @@ const paths = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articlePaths = newsletterIndex.map(({ slug }) => `/news/${slug}`);
-  return [...paths, ...articlePaths].map((path) => ({
+  const internalEntries: MetadataRoute.Sitemap = [...paths, ...articlePaths].map((path) => ({
     url: `https://discapp.org${path}`,
-    changeFrequency: path.startsWith("/news") ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : path === "/privacy" || path === "/terms-of-use" ? 0.3 : path === "/about" ? 0.8  : path.startsWith("/news/") ? 0.7 : 0.8,
+    changeFrequency: path.startsWith("/news") ? ("weekly" as const) : ("monthly" as const),
+    priority: path === "/" ? 1 : path === "/privacy" || path === "/terms-of-use" ? 0.3 : path === "/about" ? 0.8 : path.startsWith("/news/") ? 0.7 : 0.8,
   }));
+
+  return [
+    ...internalEntries,
+    {
+      url: "https://experiments.discapp.org",
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+  ];
 }
